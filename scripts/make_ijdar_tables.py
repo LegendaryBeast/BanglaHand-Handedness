@@ -70,6 +70,22 @@ def main():
     text_rows += [l.replace("HC-183 &", "HC-183 (whole photo) &", 1).replace("STROKE &", "STROKE (whole photo) &", 1)
                   for l in (FIG / "table_text.tex").read_text().strip().splitlines()]
     (FIG / "table_text_ijdar.tex").write_text("\n".join(text_rows) + "\n")
+    # Table 2: published baselines on the same line-free text blocks as HC-183 (extract_prior_baselines_linefree.py,
+    # run_prior_baselines.py --features baselines_linefree.npz --tag baselines_linefree).
+    if (DEV / "baselines_linefree_metrics_summary.csv").exists():
+        M = pd.read_csv(DEV / "baselines_linefree_metrics_summary.csv"); M = M[M.clf == "svm"].pivot(index="rep", columns="analysis", values="ba_mean")
+        Pp = pd.read_csv(DEV / "baselines_linefree_permutation.csv").set_index("rep").p
+        Q = pd.read_csv(DEV / "baselines_linefree_pitfalls_adjusted.csv").set_index("rep")
+        bl = [("edge_direction", "Edge-direction $f_1$ \\cite{bulacu2007text}"), ("edge_hinge", "Edge-hinge $f_2$ \\cite{bulacu2007text}"),
+              ("chain_code", "Chain code + curvature \\cite{almaadeed2016handedness}"),
+              ("hog_glbp", "HOG + GLBP \\cite{bouadjenek2015hog,bouadjenek2016soft}"), ("lbp", "Uniform LBP \\cite{ojala2002lbp}")]
+        rows = [f"{nm} & {int(Q.loc[r, 'dims']):,} & {f1(M.loc[r, 'A'])} & {Pp[r]:.3f} & {f1(Q.loc[r, 'adjusted_ba'])} & {f1(M.loc[r, 'C'])} & "
+                f"{f1(M.loc[r, 'B'])} & {f1(Q.loc[r, 'para_ba_writer_split'])} & {f1(Q.loc[r, 'para_ba_leaky'])} & {f1(Q.loc[r, 'writer_id_top1'])} \\\\"
+                for r, nm in bl]
+        x = R.loc["hc183_lf"]
+        rows += ["\\midrule", f"HC-183 (ours) & 183 & {f1(x.A)} & {x.p:.3f} & {f1(x.adjusted)} & {f1(x.C)} & {f1(x.B)} & "
+                 f"{f1(x.para_ba_writer)} & {f1(x.para_ba_leaky)} & {f1(x.writer_id_top1)} \\\\"]
+        (FIG / "table_baselines_ijdar.tex").write_text("\n".join(rows) + "\n")
     inject(ROOT / "manuscripts/ijdar/ijdar_manuscript.tex")
     print((FIG / "table_main_ijdar.tex").read_text())
 
@@ -81,11 +97,12 @@ def inject(tex):
         if not f.exists():
             continue
         t = f.read_text()
-        for k in ("table_main_ijdar", "table_main_whole", "table_pitfalls_ijdar", "table_text_ijdar"):
+        for k in ("table_main_ijdar", "table_main_whole", "table_pitfalls_ijdar", "table_text_ijdar", "table_baselines_ijdar"):
             b, e = f"% BEGIN {k}\n", f"% END {k}\n"
             if b in t:
                 i, j = t.index(b) + len(b), t.index(e)
-                t = t[:i] + (FIG / f"{k}.tex").read_text() + t[j:]
+                if (FIG / f"{k}.tex").exists():
+                    t = t[:i] + (FIG / f"{k}.tex").read_text() + t[j:]
         f.write_text(t)
 
 
