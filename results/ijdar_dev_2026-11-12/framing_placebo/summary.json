@@ -1,0 +1,45 @@
+{
+  "status": "post hoc",
+  "hc183_lf_unadjusted": 0.7047619047619047,
+  "real": {
+    "framing": 0.6178571428571427,
+    "ink+photo": 0.6297619047619046,
+    "ink+photo+framing": 0.5499999999999999
+  },
+  "placebo": {
+    "framing": {
+      "mean": 0.6074821428571427,
+      "q05": 0.561845238095238,
+      "q95": 0.6607738095238095,
+      "share_le_real": 0.62
+    },
+    "ink+photo": {
+      "mean": 0.6356428571428571,
+      "q05": 0.5914285714285713,
+      "q95": 0.683392857142857,
+      "share_le_real": 0.435
+    },
+    "ink+photo+framing": {
+      "mean": 0.5825,
+      "q05": 0.5130357142857144,
+      "q95": 0.638095238095238,
+      "share_le_real": 0.19
+    }
+  },
+  "writer_spearman_within_class": {
+    "right": {
+      "rho": 0.17012987012987013,
+      "p": 0.4609431837520659
+    },
+    "left": {
+      "rho": 0.1753246753246753,
+      "p": 0.4471597167322825
+    }
+  },
+  "framing_wrong_writers": 12,
+  "hc183_correct_on_framing_wrong": 7,
+  "hc183_correct_on_framing_right": 24,
+  "framing_right_writers": 30,
+  "draws": 200,
+  "seed": 20261214
+}
