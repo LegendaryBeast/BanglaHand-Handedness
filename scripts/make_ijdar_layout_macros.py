@@ -21,7 +21,8 @@ def main():
     P = pd.read_csv(DEV / "layout_permutation.csv").set_index("rep").p
     T = pd.read_csv(DEV / "layout_tests.csv").set_index("measure")
     img = pd.read_csv(DEV / "layout_images.csv")
-    B = pd.read_csv(DEV / "baselines_pitfalls_adjusted.csv").set_index("rep")
+    B = pd.read_csv(DEV / ("baselines_linefree_pitfalls_adjusted.csv" if (DEV / "baselines_linefree_pitfalls_adjusted.csv").exists()
+                             else "baselines_pitfalls_adjusted.csv")).set_index("rep")     # same line-free input as HC-183
     pct = lambda v: f"{100 * v:.1f}"
     m = {
         "vFrameA": pct(S.loc["framing", "ba_mean"]), "vFrameP": f"{P['framing']:.3f}",

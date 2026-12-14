@@ -29,9 +29,11 @@ def main():
     ap.add_argument("--dev", default="results/ijdar_dev_2026-11-12")
     ap.add_argument("--n-perm", type=int, default=999)
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--features", default="baselines.npz", help="baselines_linefree.npz for the line-free inputs")
+    ap.add_argument("--tag", default="baselines", help="output prefix, e.g. baselines_linefree")
     a = ap.parse_args(); dev = ROOT / a.dev
     D = rf.Data(ROOT / a.base)
-    z = np.load(dev / "features/baselines.npz", allow_pickle=True)
+    z = np.load(dev / "features" / a.features, allow_pickle=True)
     assert list(z["image_id"]) == list(D.meta.image_id)
     for k in BASE:
         D.X[k] = z[k].astype(float)
@@ -41,7 +43,7 @@ def main():
     jobs += [(r, c, s, ("A",)) for r in BASE for c in ("logistic", "random_forest") for s in rf.SEEDS]
     par = pd.concat(P(delayed(rf.run_cv)(D, r, c, s, an) for r, c, s, an in jobs), ignore_index=True)
     summ = rf.summarize(rf.metrics(rf.writer_level(par)))
-    summ.to_csv(dev / "baselines_metrics_summary.csv", index=False)
+    summ.to_csv(dev / f"{a.tag}_metrics_summary.csv", index=False)
     print(summ[["rep", "clf", "analysis", "ba_mean", "ba_sd", "auc_mean"]].round(3).to_string(), flush=True)
 
     cov = np.column_stack([D.desc.ink_density.to_numpy(), D.X["global_intensity"]])
@@ -54,7 +56,7 @@ def main():
                          para_ba_writer_split=np.mean([x[1] for x in w]), para_ba_leaky=np.mean(lk),
                          writer_id_top1=pf.writer_id_top1(D.X[r], D.w, D.para)))
         print(rows[-1], flush=True)
-    pd.DataFrame(rows).to_csv(dev / "baselines_pitfalls_adjusted.csv", index=False)
+    pd.DataFrame(rows).to_csv(dev / f"{a.tag}_pitfalls_adjusted.csv", index=False)
 
     rng = np.random.default_rng(2029); lab = pd.Series(D.wlabels, D.writers)
     perms = [pd.Series(rng.permutation(lab.to_numpy()), lab.index) for _ in range(a.n_perm)]
@@ -64,7 +66,7 @@ def main():
         null = np.array(P(delayed(rf.perm_stat)(D, r, pl) for pl in perms))[:, 0]
         prow.append(dict(rep=r, observed=obs, p=(np.sum(null >= obs) + 1) / (a.n_perm + 1), null_q95=np.quantile(null, .95)))
         print(prow[-1], flush=True)
-        pd.DataFrame(prow).to_csv(dev / "baselines_permutation.csv", index=False)
+        pd.DataFrame(prow).to_csv(dev / f"{a.tag}_permutation.csv", index=False)
 
 
 if __name__ == "__main__":
