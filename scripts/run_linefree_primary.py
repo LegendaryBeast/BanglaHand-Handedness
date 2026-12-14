@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--reps", nargs="+", default=["hc183", "hc183_lf", "resnet18_lf", "efficientnet_b0_lf", "vit_b_16_lf"])
     ap.add_argument("--out", default="linefree_table_rows.csv")
+    ap.add_argument("--extra", nargs="*", default=[], help="extra features as path:key:rep (relative to --dev)")
     a = ap.parse_args(); dev = ROOT / a.dev
     D = rf.Data(ROOT / a.base); P = Parallel(a.jobs)
     z = np.load(dev / "features/layout.npz", allow_pickle=True)
@@ -44,6 +45,9 @@ def main():
     s = dev / "features/stroke_linefree.npz"
     if s.exists():
         D.X["stroke_lf"] = np.load(s)["stroke_lf"].astype(float)
+    for spec in a.extra:                               # path:key:rep, e.g. features/hc183_standardised.npz:hc183_std:hc183_std
+        f, k, r = spec.split(":"); x = np.load(dev / f, allow_pickle=True)
+        assert list(x["image_id"]) == list(D.meta.image_id); D.X[r] = x[k].astype(float)
     reps = a.reps                                      # default includes hc183 as a reproduction check
 
     jobs = [(r, "svm", s, tuple(rf.TESTS)) for r in reps for s in rf.SEEDS]
