@@ -4,7 +4,7 @@
 Zip layout (Kaggle shows it under /kaggle/input/<your-dataset-slug>/):
   bangla-handedness-42/
     dataset/          Left-Handed/, Right-Handed/, metadata/, SHA256SUMS.txt, README.md   (the released data)
-    code/             analysis scripts used for the PRL paper
+    code/             analysis scripts used for the primary run
     weights/torch/hub/checkpoints/   ImageNet ResNet-18, EfficientNet-B0, ViT-B/16 (offline use)
     extra/excluded_raw/P3, P19       raw camera files of the two right-handed folders not released (pitfall and sensitivity analyses)
     extra/audit/geometric_pairs.csv.gz   SIFT-RANSAC duplicate-screen scores (Fig. 1f)
@@ -98,7 +98,7 @@ plt.tight_layout()''')]
 
 
 def nb_experiments():
-    cells = [md("""# 2. All experiments of the PRL paper (Kaggle, GPU T4)
+    cells = [md("""# 2. All experiments of the primary run (Kaggle, GPU T4)
 
 **Settings:** Accelerator **GPU T4 x1**, Internet **off** is fine (weights are in the dataset).
 The notebook runs the declared protocol of the paper end to end and writes everything to `/kaggle/working/project/results/RUN`.
