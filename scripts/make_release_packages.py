@@ -22,7 +22,7 @@ RELEASE_README = """# Release packages
 
 | Package | Where it goes |
 |---|---|
-| `prl_submission.zip` (folder `prl_submission/`) | Pattern Recognition Letters submission: LaTeX source, compiled PDF, figures, cover letter, highlights |
+| `prl_submission.zip` (folder `prl_submission/`) | First-version research manuscript: LaTeX source, compiled PDF, figures, cover letter, highlights |
 | `dib_submission.zip` (folder `dib_submission/`) | Data in Brief submission: LaTeX source, compiled PDF, figures |
 | `dataset/bangla_handedness_paragraphs_v1.zip` | data repository deposit (Mendeley Data or Zenodo, CC BY 4.0 proposed); put the DOI into the DiB article |
 | `code/handedness_code_and_results.zip` | code, notebooks, tests, saved results and manuscript sources; reproduces every number (see REPRODUCIBILITY.md inside) |

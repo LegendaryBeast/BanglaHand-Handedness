@@ -1,9 +1,9 @@
-# BanglaHand: handedness identification from Bangla handwriting
+# BanglaHand: handedness recognition from Bangla handwriting
 
 Code and saved results for the study of writer-independent handedness identification on **BanglaHand**, a balanced dataset of handwritten Bangla paragraphs from 42 writers (21 left-handed, 21 right-handed).
 
-- **Dataset:** BanglaHand, Mendeley Data, V1, doi:[10.17632/n4sjstdzfy.1](https://doi.org/10.17632/n4sjstdzfy.1) (CC BY 4.0). It is described in the data article *BanglaHand: A Dataset of Handwritten Paragraphs for Writer-Independent Handedness Recognition* (Data in Brief, submitted).
-- **Research article:** *Writer-independent handedness identification from offline Bangla handwriting under controlled acquisition* (Pattern Recognition Letters, submitted).
+- **Dataset:** BanglaHand, Mendeley Data, V2, doi:[10.17632/n4sjstdzfy.2](https://doi.org/10.17632/n4sjstdzfy.2) (CC BY 4.0; the data file is identical to V1). It is described in the data article *BanglaHand: A Dataset of Handwritten Paragraphs for Writer-Independent Handedness Recognition* (Data in Brief, under review).
+- **Research article:** *Handedness recognition from Bangla handwriting: A writer-independent study with shortcut controls* (under review).
 
 The images are **not** stored in this repository. Download them from Mendeley Data, unzip, and rename the folder to `dataset/` in the repository root.
 
@@ -16,7 +16,10 @@ The images are **not** stored in this repository. Download them from Mendeley Da
 ├── tests/                       regression tests (pytest)
 ├── notebooks/                   Kaggle notebooks: dataset check, full pipeline on a T4 GPU
 ├── audit/                       dataset validation: SIFT-RANSAC duplicate screen, integrity table, fix log
-└── results/final42_2026-10-19/  the run reported in the papers: features, predictions, permutation nulls, summaries
+└── results/
+    ├── final42_2026-10-19/      primary run on the whole photographs: features, predictions, permutation nulls, summaries
+    ├── ijdar_dev_2026-11-12/    line-free main analysis, printed-border audit, MATRA-INK, published baselines
+    └── csafe_ijdar_2026-11-12/  English CSAFE cohort: protocol, features, results
 ```
 
 ## Quick start
@@ -26,12 +29,13 @@ python -m pip install -r requirements.txt
 python -m pytest -q tests
 ```
 
-The saved results in `results/final42_2026-10-19/` contain every number reported in the papers. To regenerate them from the images, follow `REPRODUCIBILITY.md`. It lists every command with its outputs and run time; the full pipeline takes about 4–5 hours on an 8-core laptop.
+The saved results in `results/` contain every number reported in the papers. To regenerate them from the images, follow `REPRODUCIBILITY.md`. It lists every command with its outputs and run time; the full pipeline takes about 4–5 hours on an 8-core laptop.
 
 ## Main components
 
 - **Evaluation protocol:** writer-independent, stratified five-fold cross-validation over writers (20 repetitions), whole-writer permutation tests, writer-bootstrap intervals, acquisition controls and adjustments.
-- **Representations:** HC-183 ink-gradient descriptor; STROKE, 208 writing-only stroke features from binary, size-normalised outlines; frozen ResNet-18, EfficientNet-B0 and ViT-B/16; stroke-tile CNNs.
+- **Representations:** HC-183 ink-gradient descriptor; STROKE, 208 writing-only stroke features from binary, size-normalised outlines; MATRA-INK, ink along and across the Bangla headstroke; five re-implemented published descriptors; frozen ResNet-18, EfficientNet-B0 and ViT-B/16; fine-tuned ResNet-18.
+- **Main analysis:** line-free text blocks (printed border lines removed, page outside the text block set to paper), and the same protocol applied to the English CSAFE cohort.
 - **Diagnostics:** mirror test, capture-time analysis, pseudo-pressure measures, leakage pitfalls (writer identification, image-level splits).
 
 ## Citation
