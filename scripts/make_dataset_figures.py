@@ -74,7 +74,7 @@ def fig_validation(out):
     split = within.apply(lambda r: wid(r.a) in ("L_p14", "L_p21") and {slot(r.a), slot(r.b)} == {7, 8}, axis=1)
     raw = g[(g.kind == "unreleased_vs_released") & g.a.str.startswith("unreleased/P19") & g.b.str.startswith("released/R_p6_")]
     groups = {
-        "different writers, same prompt": g[g.kind == "same_prompt_different_writers"].inliers,
+        "different writers, same paragraph slot": g[g.kind == "same_prompt_different_writers"].inliers,
         "same writer, different paragraphs": within[~split].inliers,
         "unreleased raw folder vs R_p6\n(re-photographed pages)": raw.inliers,
     }
@@ -86,7 +86,7 @@ def fig_validation(out):
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlabel("SIFT-RANSAC inliers per image pair")
     ax.set_ylabel("image pairs")
-    lo = int(groups["different writers, same prompt"].max()); hi = int(raw.inliers.min())
+    lo = int(groups["different writers, same paragraph slot"].max()); hi = int(raw.inliers.min())
     ax.legend(frameon=False, fontsize=5.4, loc="upper right")
     fig.savefig(out / "fig_duplicate_screen.pdf"); fig.savefig(out / "fig_duplicate_screen.png", dpi=220); plt.close(fig)
     return {k.replace("\n", " "): (int(v.min()), int(np.median(v)), int(v.max()), len(v)) for k, v in groups.items()}
