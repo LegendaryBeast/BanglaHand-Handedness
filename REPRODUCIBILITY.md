@@ -78,6 +78,10 @@ These steps start from the saved primary run `results/final42_2026-10-19` and wr
 
 **CSAFE inputs.** Download the CSAFE Handwriting Database v2 (doi:10.25380/iastate.10062203.v2, CC BY 4.0) and place `surveydata_v2.csv` and the session folders under `external/csafe_v2/` (not in the repository). The 96 selected writers (all 48 left-handed, 48 right-handed drawn with seed 20261108) and their 864 pages are listed in `results/csafe_ijdar_2026-11-12/features/csafe_meta.csv`; the derived features (`csafe_hand.npz`, `csafe_deep.npz`) are included, so steps after extraction run without the images. `protocol.json` was written, and its SHA-256 recorded, before any CSAFE outcome was computed.
 
+## 2c. Data article
+
+`python data_article/code/audit_acquisition.py` repeats the acquisition audit of the data article from saved features; `data_article/code/banglahand_measures.py` holds all image measures. See `data_article/README.md`.
+
 ## 3. What reproduces exactly
 
 - **Deterministic:** dataset validation (exact matching, fixed RANSAC seed), the classical models (HC-183, Style-6, STROKE, Combined, controls), all cross-validation folds (seeds 2026–2045) and all permutation tests (seed 2029). With the pinned library versions they reproduce the saved files exactly.

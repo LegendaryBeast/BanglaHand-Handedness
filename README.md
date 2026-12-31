@@ -15,6 +15,7 @@ The images are **not** stored in this repository. Download them from Mendeley Da
 │   └── dataset_build/           record of how the released images were prepared from the camera originals
 ├── tests/                       regression tests (pytest)
 ├── notebooks/                   Kaggle notebooks: dataset check, full pipeline on a T4 GPU
+├── data_article/                measures and acquisition audit of the data article
 ├── audit/                       dataset validation: SIFT-RANSAC duplicate screen, integrity table, fix log
 └── results/
     ├── final42_2026-10-19/      primary run on the whole photographs: features, predictions, permutation nulls, summaries
