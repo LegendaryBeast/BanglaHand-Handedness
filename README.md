@@ -3,7 +3,7 @@
 Code and saved results for the study of writer-independent handedness identification on **BanglaHand**, a balanced dataset of handwritten Bangla paragraphs from 42 writers (21 left-handed, 21 right-handed).
 
 - **Dataset:** BanglaHand, Mendeley Data, V2, doi:[10.17632/n4sjstdzfy.2](https://doi.org/10.17632/n4sjstdzfy.2) (CC BY 4.0; the data file is identical to V1). It is described in the data article *BanglaHand: A Dataset of Handwritten Paragraphs for Writer-Independent Handedness Recognition* (Data in Brief, under review).
-- **Research article:** *Handedness recognition from Bangla handwriting: A writer-independent study with shortcut controls* (under review).
+- **Research article:** *Handedness recognition from Bangla handwriting: A writer-independent study with shortcut controls*.
 
 The images are **not** stored in this repository. Download them from Mendeley Data, unzip, and rename the folder to `dataset/` in the repository root.
 
